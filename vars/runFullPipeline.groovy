@@ -1,6 +1,10 @@
 def call(Map config = [:]) {
     pipeline {
         agent { label config.agentLabel ?: 'vinod' }
+
+        triggers {
+            githubPush()
+        }
         
         stages {
             stage("hello") {
